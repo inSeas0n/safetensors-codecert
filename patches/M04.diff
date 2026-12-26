@@ -1,0 +1,12 @@
+diff --git a/safetensors/src/tensor.rs b/safetensors/src/tensor.rs
+--- a/safetensors/src/tensor.rs
++++ b/safetensors/src/tensor.rs
+@@ -491,7 +491,7 @@ impl<'data> SafeTensors<'data> {
+             serde_json::from_str(string).map_err(SafeTensorError::InvalidHeaderDeserialization)?;
+         let metadata: Metadata = metadata.try_into()?;
+         let buffer_end = metadata.validate()?;
+-        if buffer_end + N_LEN + n != buffer_len {
++        if buffer_end + N_LEN + n > buffer_len {
+             return Err(SafeTensorError::MetadataIncompleteBuffer);
+         }
+ 

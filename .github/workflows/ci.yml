@@ -1,0 +1,90 @@
+name: SafetensorsCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  hygiene-lean-and-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings, zero BOM, and SHA256SUMS.txt integrity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          bad_crlf, bad_bom = [], []
+          for rel in files:
+              raw = open(rel, "rb").read()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  bad_bom.append(rel)
+              if b"\r\n" in raw:
+                  bad_crlf.append(rel)
+          if bad_bom or bad_crlf:
+              print("BOM:", bad_bom, "CRLF:", bad_crlf)
+              sys.exit(1)
+          print(f"LF/no-BOM verified across {len(files)} tracked files.")
+          PY
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Install elan (Lean 4.37.0), Rust toolchain, and Python verifiers
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --quiet pytest ruff
+
+      - name: Build Pure-Init Lean 4.37.0 tower, VerifyAxioms, EmitGoldenVectors & 10/10 neg/ rejections
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+      - name: Shallow-clone pinned huggingface/safetensors v0.8.0 and run live parity + 5/5 isolated mutants
+        run: |
+          set -euo pipefail
+          mkdir -p third_party
+          git clone --depth 1 --branch v0.8.0 https://github.com/huggingface/safetensors.git third_party/safetensors
+          sha="$(git -C third_party/safetensors rev-parse HEAD)"
+          if [ "$sha" != "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6" ]; then
+            echo "Unexpected safetensors HEAD: $sha"
+            exit 1
+          fi
+          cargo fetch --locked --manifest-path harness/Cargo.toml
+          cargo test --offline --locked --manifest-path harness/Cargo.toml --test golden_vectors_parity -- --nocapture
+          cargo test --offline --locked --manifest-path harness/Cargo.toml --test bug_injection_witnesses -- --test-threads=1 --nocapture
+          python3 scripts/run_cve_reintro.py --repo .
+
+      - name: Run Dual-TCB self-test, verify_all --strict, ruff & pytest
+        run: |
+          set -euo pipefail
+          python3 scripts/trust_audit.py self-test
+          python3 scripts/trust_audit.py boundary .
+          python3 scripts/verify_all.py --strict
+          ruff check --no-cache scripts/ tests/
+          python3 -m pytest tests/ -v -p no:cacheprovider

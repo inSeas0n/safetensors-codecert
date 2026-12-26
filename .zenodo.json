@@ -1,0 +1,53 @@
+{
+  "title": "SafetensorsCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for huggingface/safetensors (v0.8.0)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>huggingface/safetensors</code> pinned read-only at release tag <code>v0.8.0</code> (commit <code>a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6</code>, <code>Apache-2.0</code>). Consuming verbatim vendored <code>ConstellationCore v2.0.0</code> across 6 pillars (<code>MemLayout</code>, <code>ByteSec</code>, <code>FinSum</code>, <code>WireJson</code>, <code>CertComb</code>, <code>BugCert</code>), <code>SafetensorsCodeCert</code> formally certifies header framing, pairwise-disjoint hole-free tensor span layout, 64-bit checked shape multiplication and sub-byte <code>F4</code>/<code>F6</code> divisibility, 8-byte alignment and scalar/empty safety, and an end-to-end 4-pillar compositional crown with concrete non-vacuity inhabitants.</p><p>Across 31 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (30 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 77/77 Lake jobs), the campaign establishes <strong>95</strong> audited project-owned public theorems (<strong>65</strong> zero-axiom <code>[]</code>, <strong>30</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>438</strong> vendored canon theorems (<strong>533</strong> public theorems total), <strong>30</strong> anonymous headline restatements with <strong>30</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>10/10</strong> lowercase semantic negative controls under <code>lean/neg/</code>, <strong>144/144</strong> live <code>#![forbid(unsafe_code)]</code> Rust differential parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>, 0 <code>unsafe</code>, <code>PASS_EXACT_PARITY</code>), <strong>5/5</strong> isolated <code>TemporaryDirectory()</code> mutant kills (<code>live_repo_unchanged = true</code>, <code>W3 r = 1.0</code>), and <strong>0</strong> findings across <code>ESC-01</code>–<code>ESC-10</code>. Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.0137%</strong> (51 / 5,031 project-owned code LOC; transitive closure 2.9815%; excluding 5,726 LOC vendored canon; 5-strata repo total 10,757 LOC, full-repo ratio 0.4741%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, disproofs, negative controls, safe Rust parity checks, isolated mutant runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by Hugging Face, Inc., Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "safetensors",
+    "Hugging Face",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "tensor serialization",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25451905",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25631993",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/huggingface/safetensors",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use SafetensorsCodeCert or its BugInjection disproof and safe Rust parity suite, please cite it as below."
+type: software
+title: "SafetensorsCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for huggingface/safetensors (v0.8.0)"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/safetensors-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "safetensors"
+  - "Hugging Face"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "tensor serialization"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof suite targeting huggingface/safetensors tag v0.8.0 (commit
+  a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6, Apache-2.0) across five formal pillars (HeaderFraming,
+  TensorSpanLayout, DtypeShapeOverflow, AlignmentAndEmptyTensors, and Compositional crown + concrete
+  NonVacuity inhabitants). Consumes verbatim vendored ConstellationCore v2.0.0 across 6 pillars
+  (MemLayout, ByteSec, FinSum, WireJson, CertComb, BugCert), proving 95 audited project-owned public
+  theorems (65 zero-axiom [], 30 [propext], 0 Classical.choice, 0 Quot.sound) plus 438 vendored
+  canon theorems (533 public total), 30 anonymous Challenge.lean mirrors with 30 #guard_msgs axiom
+  pins replayed across 5/5 independent Lean 4 kernels, 10/10 lowercase semantic negative controls,
+  144/144 live #![forbid(unsafe_code)] Rust differential parity vectors (r = 1.0, max_abs_drift = 0.0,
+  0 unsafe, PASS_EXACT_PARITY), 5/5 isolated TempDir mutant kills (live_repo_unchanged = true,
+  W3 r = 1.0), 0 ESC-01..10 findings, and an Anti-Goodhart Dual-TCB Tier-1 specification boundary
+  of 1.0137% (51 / 5,031 project-owned LOC; transitive closure 2.9815%; 0.4741% across 10,757
+  full-repo LOC including 5,726 LOC vendored canon). Independent personal research by Jordan D.
+  Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or
+  sponsored by Hugging Face, Inc., Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature /
+  Nature Portfolio.

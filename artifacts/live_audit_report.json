@@ -1,0 +1,50 @@
+{
+  "schema_version": "safetensors-live-audit-v1",
+  "repo_root": "safetensors-codecert",
+  "upstream_repo": "https://github.com/huggingface/safetensors",
+  "upstream_tag": "v0.8.0",
+  "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
+  "license": "Apache-2.0",
+  "ok": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "auto_embargo_latched": false,
+  "pin_verified": true,
+  "pin_mismatches": [],
+  "parity_verified": true,
+  "ghsa_patched_verified": true,
+  "unpatched_defects_found": 0,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "check_id": "M01_max_header_size_cap",
+      "file": "safetensors/src/tensor.rs",
+      "passed": true
+    },
+    {
+      "check_id": "M02_strict_contiguity_guard",
+      "file": "safetensors/src/tensor.rs",
+      "passed": true
+    },
+    {
+      "check_id": "M03_checked_mul_shape_and_bits",
+      "file": "safetensors/src/tensor.rs",
+      "passed": true
+    },
+    {
+      "check_id": "M04_exact_buffer_end_coverage",
+      "file": "safetensors/src/tensor.rs",
+      "passed": true
+    },
+    {
+      "check_id": "M05_inverted_offset_guard",
+      "file": "safetensors/src/tensor.rs",
+      "passed": true
+    },
+    {
+      "check_id": "P3_subbyte_align_and_span_size",
+      "file": "safetensors/src/tensor.rs",
+      "passed": true
+    }
+  ]
+}

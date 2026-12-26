@@ -1,0 +1,88 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "safetensors-codecert",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "M01",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M01_HEADER_DOS_BYPASS",
+        "WITNESS_M01_HEADER_DOS_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M01_HEADER_DOS_BYPASS', 'WITNESS_M01_HEADER_DOS_BYPASS']"
+    },
+    {
+      "case_id": "M02",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M02_SPAN_OVERLAP_BYPASS",
+        "WITNESS_M02_SPAN_OVERLAP_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M02_SPAN_OVERLAP_BYPASS', 'WITNESS_M02_SPAN_OVERLAP_BYPASS']"
+    },
+    {
+      "case_id": "M03",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M03_SHAPE_OVERFLOW_BYPASS",
+        "WITNESS_M03_SHAPE_OVERFLOW_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M03_SHAPE_OVERFLOW_BYPASS', 'WITNESS_M03_SHAPE_OVERFLOW_BYPASS']"
+    },
+    {
+      "case_id": "M04",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M04_TRAILING_PAYLOAD_BYPASS",
+        "WITNESS_M04_TRAILING_PAYLOAD_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M04_TRAILING_PAYLOAD_BYPASS', 'WITNESS_M04_TRAILING_PAYLOAD_BYPASS']"
+    },
+    {
+      "case_id": "M05",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M05_INVERTED_OFFSET_BYPASS",
+        "WITNESS_M05_INVERTED_OFFSET_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M05_INVERTED_OFFSET_BYPASS', 'WITNESS_M05_INVERTED_OFFSET_BYPASS']"
+    }
+  ],
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

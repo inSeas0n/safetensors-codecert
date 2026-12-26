@@ -1,0 +1,14 @@
+diff --git a/safetensors/src/tensor.rs b/safetensors/src/tensor.rs
+--- a/safetensors/src/tensor.rs
++++ b/safetensors/src/tensor.rs
+@@ -475,10 +475,6 @@ impl<'data> SafeTensors<'data> {
+             .try_into()
+             .map_err(|_| SafeTensorError::HeaderTooLarge)?;
+ 
+-        if n > MAX_HEADER_SIZE {
+-            return Err(SafeTensorError::HeaderTooLarge);
+-        }
+-
+         let stop = n
+             .checked_add(N_LEN)
+             .ok_or(SafeTensorError::InvalidHeaderLength)?;

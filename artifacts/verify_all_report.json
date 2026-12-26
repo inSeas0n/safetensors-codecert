@@ -1,0 +1,58 @@
+{
+  "schema_version": "safetensors-verify-all-v1",
+  "repo_root": "safetensors-codecert",
+  "ok": true,
+  "strict": true,
+  "zero_gpu": {
+    "cuda_visible_devices": "-1",
+    "ollama_size_vram": 0,
+    "zero_gpu_ok": true
+  },
+  "vendor_pin": {
+    "ok": true,
+    "bytes_lf": 318445,
+    "sha256": "70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044"
+  },
+  "lean": {
+    "ok": true,
+    "audited_public_theorems": 95,
+    "challenge_examples": 30,
+    "challenge_axiom_pins": 30,
+    "axioms_ceiling_ok": true
+  },
+  "negative_controls": {
+    "ok": true,
+    "rejected": 10,
+    "total": 10
+  },
+  "golden_vectors": {
+    "ok": true,
+    "total_vectors": 144,
+    "accept_vectors": 64,
+    "reject_vectors": 80
+  },
+  "rust_harness": {
+    "upstream_present": true,
+    "parity_ok": true,
+    "witness_baseline_ok": true,
+    "parity_receipt_ok": true
+  },
+  "live_audit": {
+    "ok": true,
+    "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+    "auto_embargo_latched": false
+  },
+  "trust_audit": {
+    "self_test_ok": true,
+    "self_test_passed": 17,
+    "self_test_total": 17,
+    "boundary_ok": true,
+    "disk_receipt_parity_ok": true,
+    "tier1_spec_loc": 51,
+    "project_owned_loc": 5031,
+    "full_repo_loc": 10757,
+    "tier1_pct_project_owned": 1.0137
+  },
+  "comparator_ok": true,
+  "cve_reintro_receipt_ok": true
+}

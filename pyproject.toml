@@ -1,0 +1,22 @@
+[project]
+name = "safetensors-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 & Safe-Rust Formal Verification and BugInjection Disproof Suite for huggingface/safetensors v0.8.0"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jordan D. Endres", email = "jdendres93@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = ["third_party", ".lake", "target", "out"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

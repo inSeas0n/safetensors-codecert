@@ -1,0 +1,60 @@
+{
+  "schema_version": "safetensors-citation-audit-v1",
+  "target_document": "docs/REPORT.md",
+  "ok": true,
+  "status": "PASS",
+  "total_references": 5,
+  "verified_correct": 5,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "skipped_count": 0,
+  "fabricated_references": 0,
+  "fabricated_count": 0,
+  "unresolved_count": 0,
+  "unverified_count": 0,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "CORRECT",
+      "matched_source": "web_search",
+      "source_urls": [
+        "https://github.com/huggingface/safetensors/releases/tag/v0.8.0",
+        "https://github.com/safetensors/safetensors/releases/tag/v0.8.0"
+      ]
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "source_urls": [
+        "https://openalex.org/W3178506813"
+      ]
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "source_urls": [
+        "https://openalex.org/W2049695835"
+      ]
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "matched_source": "web_search",
+      "source_urls": [
+        "https://zenodo.org/records/25642332",
+        "https://doi.org/10.5281/zenodo.25448872"
+      ]
+    },
+    {
+      "ref_id": "ref-5",
+      "status": "CORRECT",
+      "matched_source": "web_search",
+      "source_urls": [
+        "https://zenodo.org/records/25631993",
+        "https://doi.org/10.5281/zenodo.25631993"
+      ]
+    }
+  ]
+}

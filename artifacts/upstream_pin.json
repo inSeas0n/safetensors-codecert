@@ -1,0 +1,38 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "upstream_repo": "https://github.com/huggingface/safetensors",
+  "upstream_tag": "v0.8.0",
+  "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
+  "license": "Apache-2.0",
+  "language": "rust",
+  "canonicalization": "lf_normalized_utf8_bytes",
+  "pinned_files_count": 4,
+  "files": [
+    {
+      "path": "safetensors/Cargo.toml",
+      "lf_bytes": 1508,
+      "sha256_lf": "74801485bedd7b7a167d951a2a8eccabd9cab6c04da5f38a6b05f06bc5efe04c"
+    },
+    {
+      "path": "safetensors/src/lib.rs",
+      "lf_bytes": 1130,
+      "sha256_lf": "a342d167e4e18fae491ba6e4f0f501450879213f909766b746227c7c895d6869"
+    },
+    {
+      "path": "safetensors/src/slice.rs",
+      "lf_bytes": 26076,
+      "sha256_lf": "7d1bfbe33fb6ad374d58a9db3167078a27cffbd1dca1f611df0b43ad516591a8"
+    },
+    {
+      "path": "safetensors/src/tensor.rs",
+      "lf_bytes": 57064,
+      "sha256_lf": "d7033872125a58f2fca600a30646f69f585e6699991556186eb144e8ff17ffc6"
+    }
+  ],
+  "file_sha256": {
+    "safetensors/Cargo.toml": "74801485bedd7b7a167d951a2a8eccabd9cab6c04da5f38a6b05f06bc5efe04c",
+    "safetensors/src/lib.rs": "a342d167e4e18fae491ba6e4f0f501450879213f909766b746227c7c895d6869",
+    "safetensors/src/slice.rs": "7d1bfbe33fb6ad374d58a9db3167078a27cffbd1dca1f611df0b43ad516591a8",
+    "safetensors/src/tensor.rs": "d7033872125a58f2fca600a30646f69f585e6699991556186eb144e8ff17ffc6"
+  }
+}

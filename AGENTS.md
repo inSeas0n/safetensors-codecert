@@ -1,0 +1,8 @@
+# Agent Workspace Guidelines (`safetensors-codecert`)
+
+- **Read-Only Upstream & Vendored Canon:** Never edit `third_party/safetensors/` or `lean/Vendor/ConstellationCoreSingle.lean` in place. All `M01`–`M05` mutant diffs (`patches/M0*.diff`) run strictly inside disposable `TemporaryDirectory()` copies via `scripts/run_cve_reintro.py` (`live_repo_unchanged == true`).
+- **Zero-GPU & UTF-8 LF Hygiene:** Set `CUDA_VISIBLE_DEVICES=-1`, `HIPPO_TELEMETRY=0`, `CONNECTOME_DISABLE_LEDGER=1`, `ELAN_NO_UPDATE=1`, `PYTHONUTF8=1`, `PYTHONDONTWRITEBYTECODE=1`. Tracked text files must be UTF-8 (no BOM), LF (`\n`), with zero workstation paths or usernames.
+- **Pure-`Init` Lean `4.37.0` (`lake_dir = "lean"`):** Keep `0` Mathlib, `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`, and `moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]`. Run Lake inside `lean/`. Keep `ConstellationCoreSingle.lean` (`v2.0.0`) excluded from the Tier-1 TCB denominator (`anti_goodhart_vendor_excluded = true`) and negative controls lowercase (`lean/neg/neg_*.lean`).
+- **Safe Rust Harness & Disclosure:** Keep `#![forbid(unsafe_code)]` on every file under `harness/` (`0` `unsafe`). Follow `SECURITY.md` (`https://github.com/huggingface/safetensors/security/advisories/new`) on any unexpected clean-upstream defect.
+- **Local-Only Safety:** Do not add remotes, push, or publish without explicit human sign-off.
+- **Verification Gates:** Run `lake build` (in `lean/`), `python scripts/trust_audit.py self-test`, `python scripts/verify_all.py --strict`, `uv run --no-project --with pytest pytest tests/ -v -p no:cacheprovider`, `uv run --no-project --with ruff ruff check --no-cache scripts/ tests/`, and `rc purple audit-escapes --repo . --strict`.

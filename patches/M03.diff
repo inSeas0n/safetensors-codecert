@@ -1,0 +1,22 @@
+diff --git a/safetensors/src/tensor.rs b/safetensors/src/tensor.rs
+--- a/safetensors/src/tensor.rs
++++ b/safetensors/src/tensor.rs
+@@ -672,15 +672,12 @@ impl Metadata {
+ 
+             start = e;
+ 
+-            let nelements: usize = info
++            let nelements: usize = info
+                 .shape
+                 .iter()
+                 .copied()
+-                .try_fold(1usize, usize::checked_mul)
+-                .ok_or(SafeTensorError::ValidationOverflow)?;
+-            let nbits = nelements
+-                .checked_mul(info.dtype.bitsize())
+-                .ok_or(SafeTensorError::ValidationOverflow)?;
++                .fold(1usize, usize::wrapping_mul);
++            let nbits = nelements.wrapping_mul(info.dtype.bitsize());
+ 
+             if nbits % 8 != 0 {
+                 return Err(SafeTensorError::MisalignedSlice);

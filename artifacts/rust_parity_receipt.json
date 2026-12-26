@@ -1,0 +1,19 @@
+{
+  "schema_version": "safetensors-rust-parity-v1",
+  "upstream_repo": "https://github.com/huggingface/safetensors",
+  "upstream_tag": "v0.8.0",
+  "upstream_commit": "a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6",
+  "forbid_unsafe_code": true,
+  "total_vectors": 144,
+  "checked_vectors": 144,
+  "accept_vectors": 64,
+  "reject_vectors": 80,
+  "matched": 144,
+  "mismatches": 0,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "zero_day_embargo_triggered": false,
+  "status": "PASS_EXACT_PARITY",
+  "mismatch_ids": []
+}

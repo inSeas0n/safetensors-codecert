@@ -1,0 +1,43 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "SafetensorsCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for huggingface/safetensors (v0.8.0)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/safetensors-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Rust",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Cargo Rust (#![forbid(unsafe_code)]) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "safetensors",
+    "Hugging Face",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "tensor serialization",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and #![forbid(unsafe_code)] Rust BugInjection suite for huggingface/safetensors tag v0.8.0 (commit a406ca3e7a90598be0cd05a50069cb9bf5ef6ba6) consuming ConstellationCore v2.0.0 (MemLayout, ByteSec, FinSum, WireJson, CertComb, BugCert): 95 project-owned public theorems (65 zero-axiom, 30 [propext]) + 438 vendored canon = 533 total, 30 Challenge.lean examples / 30 axiom pins (5/5 Palomar kernels), 144/144 live parity vectors (r = 1.0, max_abs_drift = 0.0, 0 unsafe), 5/5 isolated TempDir mutant kills, 10/10 lowercase neg/ rejections, 0 ESC-01..10 findings, and 1.0137% Tier-1 Dual-TCB (51 / 5,031 project LOC; 10,757 full-repo LOC, 0.4741%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Hugging Face, Inc., Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}
