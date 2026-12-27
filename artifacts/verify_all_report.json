@@ -49,9 +49,9 @@
     "boundary_ok": true,
     "disk_receipt_parity_ok": true,
     "tier1_spec_loc": 51,
-    "project_owned_loc": 5031,
-    "full_repo_loc": 10757,
-    "tier1_pct_project_owned": 1.0137
+    "project_owned_loc": 5114,
+    "full_repo_loc": 10840,
+    "tier1_pct_project_owned": 0.9973
   },
   "comparator_ok": true,
   "cve_reintro_receipt_ok": true

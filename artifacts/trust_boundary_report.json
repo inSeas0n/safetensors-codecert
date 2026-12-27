@@ -4,32 +4,32 @@
   "tier1_cap_pct": 5.0,
   "ok": true,
   "tier1_spec_loc": 51,
-  "project_owned_loc": 5031,
-  "full_repo_loc": 10757,
+  "project_owned_loc": 5114,
+  "full_repo_loc": 10840,
   "verified_lean_loc": 2297,
   "tier2_model_loc": 466,
   "disjoint_proof_lean_loc": 1831,
-  "beta_audit": 0.010137,
+  "beta_audit": 0.009973,
   "four_strata_project_owned": {
     "stratum1_tier1_security_spec_loc": 51,
     "stratum2_tier2_models_loc": 466,
     "stratum3_disjoint_proofs_loc": 1831,
-    "stratum4_safe_host_code_loc": 2683,
-    "project_owned_total_loc": 5031,
-    "tier1_pct_project_owned": 1.0137,
+    "stratum4_safe_host_code_loc": 2766,
+    "project_owned_total_loc": 5114,
+    "tier1_pct_project_owned": 0.9973,
     "transitive_tier1_closure_loc": 150,
-    "transitive_tier1_pct_project_owned": 2.9815,
+    "transitive_tier1_pct_project_owned": 2.9331,
     "partition_sum_exact": true
   },
   "strata_4_project_owned": {
-    "tier1_percent": 1.0137,
-    "transitive_tier1_percent": 2.9815,
-    "project_owned_total_loc": 5031
+    "tier1_percent": 0.9973,
+    "transitive_tier1_percent": 2.9331,
+    "project_owned_total_loc": 5114
   },
   "five_strata_repo_sum": {
     "stratum5_vendored_canon_loc": 5726,
-    "five_strata_total_loc": 10757,
-    "tier1_pct_five_strata": 0.4741
+    "five_strata_total_loc": 10840,
+    "tier1_pct_five_strata": 0.4705
   },
   "security_scans": {
     "lean_holes_found": {},
@@ -41,7 +41,7 @@
     "stratum1_tier1_security_spec": 1,
     "stratum2_tier2_models": 3,
     "stratum3_disjoint_proofs": 26,
-    "stratum4_safe_host_code": 11,
+    "stratum4_safe_host_code": 12,
     "stratum5_vendored_canon": 1
   },
   "strata": {
@@ -211,6 +211,10 @@
       {
         "path": "scripts/verify_all.py",
         "loc": 286
+      },
+      {
+        "path": "tests/test_diffo_golden_parity.py",
+        "loc": 83
       },
       {
         "path": "tests/test_safetensors_codecert.py",
@@ -388,6 +392,10 @@
     "scripts/verify_all.py": {
       "stratum": "stratum4_safe_host_code",
       "loc": 286
+    },
+    "tests/test_diffo_golden_parity.py": {
+      "stratum": "stratum4_safe_host_code",
+      "loc": 83
     },
     "tests/test_safetensors_codecert.py": {
       "stratum": "stratum4_safe_host_code",
