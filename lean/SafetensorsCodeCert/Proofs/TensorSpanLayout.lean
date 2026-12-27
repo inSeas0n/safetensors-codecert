@@ -225,13 +225,7 @@ theorem checkContiguousSpans_exact_coverage_sound (tensors : List TensorDesc) (d
   rw [Nat.sub_zero] at hs
   exact hs
 
-/-- P2d CertComb Bridge: explicit boolean distinct-pair disjointness checker certifies `SpansPairwiseDisjoint`. -/
-def checkSpansDisjointBool (spans : List Span) : Bool :=
-  checkAllDistinctPairs
-    (fun a b => decide (a.start + (a.stop - a.start) ≤ b.start) ||
-                decide (b.start + (b.stop - b.start) ≤ a.start))
-    spans
-
+/-- P2d CertComb Bridge soundness: `SafetensorsCodeCert.Spec.checkSpansDisjointBool` certifies `SpansPairwiseDisjoint`. -/
 theorem checkSpansDisjointBool_sound (spans : List Span)
     (h : checkSpansDisjointBool spans = true) :
     SpansPairwiseDisjoint spans := by

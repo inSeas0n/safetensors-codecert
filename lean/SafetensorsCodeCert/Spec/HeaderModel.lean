@@ -103,4 +103,12 @@ def checkpointDataLen (hdr : CheckpointHeader) : Nat :=
 def checkSerializedHeaderAligned (hdr : CheckpointHeader) : Bool :=
   decide (hdr.headerLen = alignHeaderLen hdr.rawHeaderLen)
 
+/-- P2d CertComb Bridge: explicit boolean distinct-pair disjointness checker (placed in `Spec`
+for Palomar Kernel #6 `#trusted_closure` compliance). -/
+def checkSpansDisjointBool (spans : List Span) : Bool :=
+  CertComb.checkAllDistinctPairs
+    (fun a b => decide (a.start + (a.stop - a.start) ≤ b.start) ||
+                decide (b.start + (b.stop - b.start) ≤ a.start))
+    spans
+
 end SafetensorsCodeCert.Spec

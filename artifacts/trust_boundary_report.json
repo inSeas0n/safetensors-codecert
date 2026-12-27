@@ -7,13 +7,13 @@
   "project_owned_loc": 5114,
   "full_repo_loc": 10840,
   "verified_lean_loc": 2297,
-  "tier2_model_loc": 466,
-  "disjoint_proof_lean_loc": 1831,
+  "tier2_model_loc": 471,
+  "disjoint_proof_lean_loc": 1826,
   "beta_audit": 0.009973,
   "four_strata_project_owned": {
     "stratum1_tier1_security_spec_loc": 51,
-    "stratum2_tier2_models_loc": 466,
-    "stratum3_disjoint_proofs_loc": 1831,
+    "stratum2_tier2_models_loc": 471,
+    "stratum3_disjoint_proofs_loc": 1826,
     "stratum4_safe_host_code_loc": 2766,
     "project_owned_total_loc": 5114,
     "tier1_pct_project_owned": 0.9973,
@@ -54,7 +54,7 @@
     "stratum2_tier2_models": [
       {
         "path": "lean/SafetensorsCodeCert/Spec/HeaderModel.lean",
-        "loc": 66
+        "loc": 71
       },
       {
         "path": "lean/SafetensorsCodeCert/Spec/Types.lean",
@@ -168,7 +168,7 @@
       },
       {
         "path": "lean/SafetensorsCodeCert/Proofs/TensorSpanLayout.lean",
-        "loc": 240
+        "loc": 235
       }
     ],
     "stratum4_safe_host_code": [
@@ -347,11 +347,11 @@
     },
     "lean/SafetensorsCodeCert/Proofs/TensorSpanLayout.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 240
+      "loc": 235
     },
     "lean/SafetensorsCodeCert/Spec/HeaderModel.lean": {
       "stratum": "stratum2_tier2_models",
-      "loc": 66
+      "loc": 71
     },
     "lean/SafetensorsCodeCert/Spec/SecuritySpec.lean": {
       "stratum": "stratum1_tier1_security_spec",
