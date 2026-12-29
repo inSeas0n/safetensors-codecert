@@ -3,10 +3,13 @@
   "lean_check_level": "KERNEL_PARANOID",
   "paranoid": true,
   "palomar_ready": true,
+  "kernel67": true,
   "check_ux": true,
   "kernels_passed": [
     "con-leche",
     "con-ron",
+    "kernel6-trusted-closure",
+    "kernel7-qed-leaf",
     "lean-kernel-challenge",
     "leanchecker-paranoid",
     "nanoda_bin"
@@ -14,7 +17,8 @@
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.37.0"
   ],
-  "include_staging": true,
+  "site_root": "",
+  "include_staging": false,
   "online": false,
   "total_repos": 1,
   "failed_repos": 0,
@@ -26,8 +30,7 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 100,
-      "sha256_written": true,
+      "sha256_count": 103,
       "ux_checked": true,
       "ux_clean": true,
       "readme_bytes": 7489,
@@ -43,6 +46,8 @@
       "kernels_passed": [
         "con-leche",
         "con-ron",
+        "kernel6-trusted-closure",
+        "kernel7-qed-leaf",
         "lean-kernel-challenge",
         "leanchecker-paranoid",
         "nanoda_bin"
@@ -53,6 +58,28 @@
       "paranoid_checked_files": 1,
       "paranoid_theorems_checked": 30,
       "palomar_ready": true,
+      "kernel6_trusted_closure": {
+        "status": "PASS_TRUSTED_CLOSURE",
+        "checked_targets": 30,
+        "smuggled_count": 0,
+        "zero_writes": true
+      },
+      "kernel7_qed_leaf": {
+        "schema_version": "palomar.kernel7.qed_leaf.go.v1",
+        "outcome": "passed",
+        "advisor_non_interference": true,
+        "phase1_pre_import_passed": true,
+        "phase2_compiled_scanned": true,
+        "modules_scanned": 30,
+        "decls_scanned": 439,
+        "theorems_scanned": 150
+      },
+      "palomar_7kernel_passed": true,
+      "trust_profile": {
+        "checking_class": "C3",
+        "artifact_boundary": "A",
+        "profile": "C3/A"
+      },
       "tex_files": 0,
       "tex_thm_envs": 0,
       "version": "1.0.0",
