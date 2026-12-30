@@ -4,6 +4,14 @@ type: software
 title: "SafetensorsCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for huggingface/safetensors (v0.8.0)"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25783440"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25783440"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25783439"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
